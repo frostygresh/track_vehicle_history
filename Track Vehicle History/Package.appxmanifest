@@ -11,7 +11,7 @@
   <Identity
     Name="ad7ca629-4328-43c9-825c-724800a8bfd0"
     Publisher="CN=brian"
-    Version="1.0.1.0" />
+    Version="1.0.2.0" />
 
   <mp:PhoneIdentity PhoneProductId="ad7ca629-4328-43c9-825c-724800a8bfd0" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
