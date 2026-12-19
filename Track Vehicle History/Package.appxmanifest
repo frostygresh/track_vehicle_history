@@ -9,7 +9,7 @@
   <Identity
     Name="BrianFrost.VehicleHistoryTracker"
     Publisher="CN=Brian Frost"
-    Version="1.0.3.0" />
+    Version="1.0.4.0" />
 
   <Properties>
     <DisplayName>Vehicle History Tracker</DisplayName>
