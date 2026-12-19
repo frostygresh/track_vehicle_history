@@ -7,12 +7,34 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28,20,28,28">
         <StackPanel Spacing="20" MaxWidth="820">
 
-            <StackPanel Spacing="4">
-                <TextBlock Text="Settings" Style="{ThemeResource TitleTextBlockStyle}" />
-                <TextBlock
-                    Text="Customize appearance, measurement units, and local data storage."
-                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-            </StackPanel>
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Settings" Style="{ThemeResource TitleTextBlockStyle}" />
+                    <TextBlock
+                        Text="Customize appearance, measurement units, and local data storage."
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+
+                <Border
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="10,5">
+                    <TextBlock
+                        x:Name="HeaderVersionText"
+                        FontSize="12.5"
+                        FontWeight="SemiBold"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </Border>
+            </Grid>
 
             <!-- Appearance -->
             <Border Style="{StaticResource SectionCardStyle}">
@@ -136,9 +158,24 @@
 
             <!-- About -->
             <Border Style="{StaticResource SectionCardStyle}">
-                <StackPanel Spacing="10">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="About" FontSize="16" FontWeight="SemiBold" />
+
                     <StackPanel Spacing="4">
-                        <TextBlock Text="Vehicle History Tracker" FontSize="15" FontWeight="SemiBold" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="Vehicle History Tracker" FontSize="14.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <Border
+                                Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                CornerRadius="4"
+                                Padding="8,2"
+                                VerticalAlignment="Center">
+                                <TextBlock
+                                    x:Name="AppVersionText"
+                                    FontSize="11.5"
+                                    FontWeight="SemiBold"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </Border>
+                        </StackPanel>
                         <TextBlock
                             Text="WinUI 3 desktop maintenance tracker with multi-vehicle management, interval reminders, cost analytics, CSV export, and QuestPDF reporting. Licensed under the GNU General Public License v3.0 (GPL-3.0)."
                             TextWrapping="Wrap"

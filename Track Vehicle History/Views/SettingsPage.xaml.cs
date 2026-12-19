@@ -4,10 +4,12 @@ using Microsoft.UI.Xaml.Navigation;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Reflection;
 using Track_Vehicle_History.Controls;
 using Track_Vehicle_History.Models;
 using Track_Vehicle_History.Services;
 using Track_Vehicle_History.State;
+using Windows.ApplicationModel;
 
 namespace Track_Vehicle_History.Views
 {
@@ -26,6 +28,48 @@ namespace Track_Vehicle_History.Views
             InitializeComponent();
             ThemeCombo.ItemsSource = new List<string> { "System Default", "Light", "Dark" };
             UnitCombo.ItemsSource = new List<string> { "Miles (mi)", "Kilometers (km)" };
+            string versionDisplay = GetAppVersionDisplay();
+            HeaderVersionText.Text = $"Version {versionDisplay.TrimStart('v')}";
+            AppVersionText.Text = versionDisplay;
+        }
+
+        /// <summary>
+        /// Resolves the published application version string for display in the About card.
+        /// Uses the MSIX package version when running packaged, falling back to assembly metadata when unpackaged.
+        /// </summary>
+        private static string GetAppVersionDisplay()
+        {
+            try
+            {
+                PackageVersion v = Package.Current.Id.Version;
+                return v.Revision > 0
+                    ? $"v{v.Major}.{v.Minor}.{v.Build}.{v.Revision}"
+                    : $"v{v.Major}.{v.Minor}.{v.Build}";
+            }
+            catch
+            {
+                Assembly assembly = Assembly.GetExecutingAssembly();
+                string? infoVersion = assembly
+                    .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+                    ?.InformationalVersion;
+
+                if (!string.IsNullOrWhiteSpace(infoVersion))
+                {
+                    int plusIndex = infoVersion.IndexOf('+');
+                    string clean = plusIndex >= 0 ? infoVersion[..plusIndex] : infoVersion;
+                    return $"v{clean}";
+                }
+
+                Version? asmVersion = assembly.GetName().Version;
+                if (asmVersion is not null)
+                {
+                    return asmVersion.Revision > 0
+                        ? $"v{asmVersion.Major}.{asmVersion.Minor}.{asmVersion.Build}.{asmVersion.Revision}"
+                        : $"v{asmVersion.Major}.{asmVersion.Minor}.{asmVersion.Build}";
+                }
+
+                return "v1.0.0";
+            }
         }
 
         /// <summary>Refreshes displayed preferences and storage statistics whenever the user navigates to Settings.</summary>

@@ -36,6 +36,7 @@ dotnet publish $projectPath `
     -p:SelfContained=true `
     -p:WindowsAppSDKSelfContained=true `
     -p:PublishTrimmed=false `
+    -p:Version=$Version `
     -o $publishDir
 
 if ($LASTEXITCODE -ne 0) {
