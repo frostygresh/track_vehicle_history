@@ -12,10 +12,10 @@ A native Windows 11 **WinUI 3** desktop application for managing a multi-vehicle
 
 Self-contained Windows installers (no separate .NET or Windows App SDK runtime required, includes the GNU GPL v3.0 license agreement during setup):
 
-| Architecture | Installer (v1.0.1) | Size | SHA-256 |
+| Architecture | Installer (v1.0.2) | Size | SHA-256 |
 | --- | --- | --- | --- |
-| **Windows x64 (`x86_64`)** — Intel / AMD 64-bit | [Download VehicleHistoryTracker-Setup-1.0.1-x64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.1/VehicleHistoryTracker-Setup-1.0.1-x64.exe) | 71.0 MB | `F0E9E59540A00B45D5746E4884A495A4DA1200F609C7AACF95C86DA509D08268` |
-| **Windows ARM64** — Snapdragon / ARM64 PCs | [Download VehicleHistoryTracker-Setup-1.0.1-arm64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.1/VehicleHistoryTracker-Setup-1.0.1-arm64.exe) | 65.4 MB | `17880AC8AF4E5546BBFB87961750D7009BF22B1934FD72DD42AFE5C08CC6EF19` |
+| **Windows x64 (`x86_64`)** — Intel / AMD 64-bit | [Download VehicleHistoryTracker-Setup-1.0.2-x64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.2/VehicleHistoryTracker-Setup-1.0.2-x64.exe) | 71.0 MB | `08B3AD3247E8F666E248EEBC291EA4E65D4B19A9DAA3DD3E9B8E89CD07EDFADD` |
+| **Windows ARM64** — Snapdragon / ARM64 PCs | [Download VehicleHistoryTracker-Setup-1.0.2-arm64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.2/VehicleHistoryTracker-Setup-1.0.2-arm64.exe) | 65.4 MB | `E98308AFEFBF8E01F2AF66CE2C51E5D78CE800526928A39F763FFEEDC2662066` |
 
 All release notes and previous versions are available on the [GitHub Releases page](https://github.com/frostygresh/track_vehicle_history/releases).
 
@@ -166,6 +166,11 @@ Inside the data folder:
 ---
 
 ## Changelog
+
+### [v1.0.2](https://github.com/frostygresh/track_vehicle_history/releases/tag/v1.0.2) — 2026-12-19
+- **Corrected Project & Executable Naming**: Renamed solution, project, namespaces, manifests, and executable from `Track Vechicle History` to **`Track Vehicle History`** (`Track Vehicle History.exe`).
+- **Seamless Upgrade Cleanup**: Installer automatically removes legacy `Track Vechicle History.*` binaries when upgrading over `v1.0.0` or `v1.0.1`.
+- **Full Scaled MSIX Visual Assets**: Bundled complete multi-DPI scaled tile and logo assets.
 
 ### [v1.0.1](https://github.com/frostygresh/track_vehicle_history/releases/tag/v1.0.1) — 2026-12-19
 - **Clickable URLs in Notes & Observations**: Embedded `https://`, `http://`, and `www.` links inside maintenance notes and vehicle notes now render as clickable inline hyperlinks that launch your default browser.
