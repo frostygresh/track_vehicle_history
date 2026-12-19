@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Track Vechicle History (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Track Vechicle History (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
