@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml.Controls;
 using System;
+using System.Globalization;
 using System.Linq;
 using Track_Vehicle_History.Models;
 
@@ -30,6 +31,7 @@ namespace Track_Vehicle_History.Controls
             FuelTypeCombo.ItemsSource = MaintenanceCategories.FuelTypes;
             AccentColorCombo.ItemsSource = MaintenanceCategories.VehicleAccentColors.Select(c => c.Name).ToList();
             MileageBox.Header = $"Current Odometer ({settings.DistanceUnitShort})";
+            YearBox.PlaceholderText = $"e.g., {DateTime.Now.Year}";
 
             if (existing is not null)
             {
@@ -39,7 +41,7 @@ namespace Track_Vehicle_History.Controls
                 ResultVehicle = existing.CloneMetadata();
 
                 NameBox.Text = existing.Name;
-                YearBox.Value = existing.Year > 0 ? existing.Year : double.NaN;
+                YearBox.Text = existing.Year > 0 ? existing.Year.ToString(CultureInfo.InvariantCulture) : string.Empty;
                 MakeBox.Text = existing.Make;
                 ModelBox.Text = existing.Model;
                 VinBox.Text = existing.Vin;
@@ -64,11 +66,20 @@ namespace Track_Vehicle_History.Controls
                 PrimaryButtonText = "Add Vehicle";
                 ResultVehicle = new Vehicle();
 
-                YearBox.Value = double.NaN;
+                YearBox.Text = string.Empty;
                 MileageBox.Value = double.NaN;
                 PurchasePriceBox.Value = double.NaN;
                 FuelTypeCombo.SelectedIndex = 0;
                 AccentColorCombo.SelectedIndex = 0;
+            }
+        }
+
+        /// <summary>Restricts the Year input box to ASCII digits (0-9) while allowing clearing the field.</summary>
+        private void YearBox_BeforeTextChanging(TextBox sender, TextBoxBeforeTextChangingEventArgs args)
+        {
+            if (args.NewText.Any(c => !char.IsAsciiDigit(c)))
+            {
+                args.Cancel = true;
             }
         }
 
@@ -85,20 +96,30 @@ namespace Track_Vehicle_History.Controls
                 return;
             }
 
-            if (!double.IsNaN(YearBox.Value))
+            int parsedYear = 0;
+            string yearText = YearBox.Text.Trim();
+            if (!string.IsNullOrEmpty(yearText))
             {
-                int y = (int)Math.Round(YearBox.Value);
-                if (y < 1900 || y > 2100)
+                if (!int.TryParse(yearText, NumberStyles.None, CultureInfo.InvariantCulture, out parsedYear)
+                    || parsedYear < 1900
+                    || parsedYear > 2100)
                 {
-                    ShowValidationError("Year must be between 1900 and 2100.");
+                    ShowValidationError("Year must be a 4-digit number between 1900 and 2100.");
                     args.Cancel = true;
                     return;
                 }
             }
 
-            if (!double.IsNaN(MileageBox.Value) && MileageBox.Value < 0)
+            if (!TryReadNumberBox(MileageBox, out double? mileage) || (mileage.HasValue && mileage.Value < 0))
             {
-                ShowValidationError("Odometer reading cannot be negative.");
+                ShowValidationError("Please enter a valid non-negative odometer reading.");
+                args.Cancel = true;
+                return;
+            }
+
+            if (!TryReadNumberBox(PurchasePriceBox, out double? purchasePrice) || (purchasePrice.HasValue && purchasePrice.Value < 0))
+            {
+                ShowValidationError("Please enter a valid non-negative purchase price.");
                 args.Cancel = true;
                 return;
             }
@@ -106,7 +127,7 @@ namespace Track_Vehicle_History.Controls
             ValidationInfoBar.IsOpen = false;
 
             ResultVehicle.Name = name;
-            ResultVehicle.Year = double.IsNaN(YearBox.Value) ? 0 : (int)Math.Round(YearBox.Value);
+            ResultVehicle.Year = parsedYear;
             ResultVehicle.Make = MakeBox.Text.Trim();
             ResultVehicle.Model = ModelBox.Text.Trim();
             ResultVehicle.Vin = VinBox.Text.Trim().ToUpperInvariant();
@@ -115,10 +136,40 @@ namespace Track_Vehicle_History.Controls
             ResultVehicle.Color = ColorBox.Text.Trim();
             ResultVehicle.FuelType = FuelTypeCombo.SelectedItem as string ?? "Gasoline";
             ResultVehicle.AccentColor = AccentColorCombo.SelectedItem as string ?? "Ocean Blue";
-            ResultVehicle.CurrentMileage = double.IsNaN(MileageBox.Value) ? null : (int)Math.Round(MileageBox.Value);
+            ResultVehicle.CurrentMileage = mileage.HasValue ? (int)Math.Round(mileage.Value) : null;
             ResultVehicle.PurchaseDate = PurchaseDatePicker.Date;
-            ResultVehicle.PurchasePrice = double.IsNaN(PurchasePriceBox.Value) ? null : Math.Round((decimal)PurchasePriceBox.Value, 2);
+            ResultVehicle.PurchasePrice = purchasePrice.HasValue ? Math.Round((decimal)purchasePrice.Value, 2) : null;
             ResultVehicle.Notes = NotesBox.Text.Trim();
+        }
+
+        /// <summary>
+        /// Reads the numeric value from a <see cref="NumberBox"/>, parsing <see cref="NumberBox.Text"/> directly
+        /// so values typed just before submitting the dialog are not lost if focus has not left the control.
+        /// </summary>
+        private static bool TryReadNumberBox(NumberBox box, out double? value)
+        {
+            string raw = box.Text?.Trim() ?? string.Empty;
+            if (string.IsNullOrEmpty(raw))
+            {
+                value = null;
+                return true;
+            }
+
+            if (double.TryParse(raw, NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.CurrentCulture, out double parsed)
+                || double.TryParse(raw, NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out parsed))
+            {
+                if (double.IsNaN(parsed) || double.IsInfinity(parsed))
+                {
+                    value = null;
+                    return false;
+                }
+
+                value = parsed;
+                return true;
+            }
+
+            value = null;
+            return false;
         }
 
         /// <summary>Displays an inline validation error banner at the top of the dialog.</summary>

@@ -28,13 +28,13 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <NumberBox
+                <TextBox
                     x:Name="YearBox"
                     Header="Year"
-                    PlaceholderText="2024"
-                    SpinButtonPlacementMode="Compact"
-                    Minimum="1900"
-                    Maximum="2100" />
+                    PlaceholderText="e.g., 2024"
+                    InputScope="Number"
+                    MaxLength="4"
+                    BeforeTextChanging="YearBox_BeforeTextChanging" />
 
                 <TextBox
                     x:Name="MakeBox"
