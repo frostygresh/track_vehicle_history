@@ -12,10 +12,10 @@ A native Windows 11 **WinUI 3** desktop application for managing a multi-vehicle
 
 Self-contained Windows installers (no separate .NET or Windows App SDK runtime required, includes the GNU GPL v3.0 license agreement during setup):
 
-| Architecture | Installer (v1.0.2) | Size | SHA-256 |
+| Architecture | Installer (v1.0.3) | Size | SHA-256 |
 | --- | --- | --- | --- |
-| **Windows x64 (`x86_64`)** — Intel / AMD 64-bit | [Download VehicleHistoryTracker-Setup-1.0.2-x64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.2/VehicleHistoryTracker-Setup-1.0.2-x64.exe) | 71.0 MB | `08B3AD3247E8F666E248EEBC291EA4E65D4B19A9DAA3DD3E9B8E89CD07EDFADD` |
-| **Windows ARM64** — Snapdragon / ARM64 PCs | [Download VehicleHistoryTracker-Setup-1.0.2-arm64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.2/VehicleHistoryTracker-Setup-1.0.2-arm64.exe) | 65.4 MB | `E98308AFEFBF8E01F2AF66CE2C51E5D78CE800526928A39F763FFEEDC2662066` |
+| **Windows x64 (`x86_64`)** — Intel / AMD 64-bit | [Download VehicleHistoryTracker-Setup-1.0.3-x64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.3/VehicleHistoryTracker-Setup-1.0.3-x64.exe) | 71.0 MB | `6EEBBC1D0D546362245A2049F3D6A006C8B505387B463AC734E2FF323E926E10` |
+| **Windows ARM64** — Snapdragon / ARM64 PCs | [Download VehicleHistoryTracker-Setup-1.0.3-arm64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.3/VehicleHistoryTracker-Setup-1.0.3-arm64.exe) | 65.4 MB | `0D5CCDB8BDB9ED637A8576C7848ACB767CDE898F6069AFB8CFFA74AFA232656C` |
 
 All release notes and previous versions are available on the [GitHub Releases page](https://github.com/frostygresh/track_vehicle_history/releases).
 
@@ -166,6 +166,10 @@ Inside the data folder:
 ---
 
 ## Changelog
+
+### [v1.0.3](https://github.com/frostygresh/track_vehicle_history/releases/tag/v1.0.3) — 2026-12-19
+- **Fixed Vehicle Year Input in Add/Edit Vehicle Dialog**: Replaced the `Year` `NumberBox` with a 4-digit numeric `TextBox` so the model year can always be typed, edited, and cleared cleanly without WinUI `NumberBox` focus or `NaN` issues.
+- **Reliable Numeric Field Submission**: Improved numeric parsing for Odometer and Purchase Price in the vehicle dialog so values typed immediately before submitting are always preserved.
 
 ### [v1.0.2](https://github.com/frostygresh/track_vehicle_history/releases/tag/v1.0.2) — 2026-12-19
 - **Corrected Project & Executable Naming**: Renamed solution, project, namespaces, manifests, and executable from `Track Vechicle History` to **`Track Vehicle History`** (`Track Vehicle History.exe`).
