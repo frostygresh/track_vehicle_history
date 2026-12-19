@@ -8,6 +8,19 @@ A native Windows 11 **WinUI 3** desktop application for managing a multi-vehicle
 
 ---
 
+## Download
+
+Self-contained Windows installers (no separate .NET or Windows App SDK runtime required, includes the GNU GPL v3.0 license agreement during setup):
+
+| Architecture | Installer (v1.0.0) | Size | SHA-256 |
+| --- | --- | --- | --- |
+| **Windows x64 (`x86_64`)** — Intel / AMD 64-bit | [Download VehicleHistoryTracker-Setup-1.0.0-x64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.0/VehicleHistoryTracker-Setup-1.0.0-x64.exe) | 71.0 MB | `0F4F552429E37B08F1157204A140AAED94CE7433ACD47F22C83E4AE416FB5053` |
+| **Windows ARM64** — Snapdragon / ARM64 PCs | [Download VehicleHistoryTracker-Setup-1.0.0-arm64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.0/VehicleHistoryTracker-Setup-1.0.0-arm64.exe) | 65.4 MB | `EF69C77B955FA38EC9E60420B14D74B3D0E12E7C7D9C93837F026089CFB02B05` |
+
+All release notes and assets are also available on the [GitHub Releases page](https://github.com/frostygresh/track_vehicle_history/releases/tag/v1.0.0).
+
+---
+
 ## Features
 
 - **Garage Dashboard**
