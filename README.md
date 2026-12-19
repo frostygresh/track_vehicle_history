@@ -12,10 +12,10 @@ A native Windows 11 **WinUI 3** desktop application for managing a multi-vehicle
 
 Self-contained Windows installers (no separate .NET or Windows App SDK runtime required, includes the GNU GPL v3.0 license agreement during setup):
 
-| Architecture | Installer (v1.0.3) | Size | SHA-256 |
+| Architecture | Installer (v1.0.4) | Size | SHA-256 |
 | --- | --- | --- | --- |
-| **Windows x64 (`x86_64`)** — Intel / AMD 64-bit | [Download VehicleHistoryTracker-Setup-1.0.3-x64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.3/VehicleHistoryTracker-Setup-1.0.3-x64.exe) | 71.0 MB | `6EEBBC1D0D546362245A2049F3D6A006C8B505387B463AC734E2FF323E926E10` |
-| **Windows ARM64** — Snapdragon / ARM64 PCs | [Download VehicleHistoryTracker-Setup-1.0.3-arm64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.3/VehicleHistoryTracker-Setup-1.0.3-arm64.exe) | 65.4 MB | `0D5CCDB8BDB9ED637A8576C7848ACB767CDE898F6069AFB8CFFA74AFA232656C` |
+| **Windows x64 (`x86_64`)** — Intel / AMD 64-bit | [Download VehicleHistoryTracker-Setup-1.0.4-x64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.4/VehicleHistoryTracker-Setup-1.0.4-x64.exe) | 71.0 MB | `DCFC929B466882DC505EB644427EB6C9FA5D15F1843C037A638EBAB873C96936` |
+| **Windows ARM64** — Snapdragon / ARM64 PCs | [Download VehicleHistoryTracker-Setup-1.0.4-arm64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.4/VehicleHistoryTracker-Setup-1.0.4-arm64.exe) | 65.4 MB | `E452F60E5FB2C2EF8915458F3E2E321EE23C20290EB406107977B93BCEA98B03` |
 
 All release notes and previous versions are available on the [GitHub Releases page](https://github.com/frostygresh/track_vehicle_history/releases).
 
@@ -166,6 +166,11 @@ Inside the data folder:
 ---
 
 ## Changelog
+
+### [v1.0.4](https://github.com/frostygresh/track_vehicle_history/releases/tag/v1.0.4) — 2026-12-19
+- **Published Version in Settings**: Added a live version badge in the **Settings** header and inside the **About** section for both MSIX-packaged and unpackaged builds.
+- **Explicit About Section**: Added an **About** heading to the Settings About card alongside the version badge and license link.
+- **MSIX Manifest & Build Versioning**: Cleaned up `Package.appxmanifest` metadata, tile assets, and capabilities, and updated `build-installer.ps1` to embed the release version into published binaries.
 
 ### [v1.0.3](https://github.com/frostygresh/track_vehicle_history/releases/tag/v1.0.3) — 2026-12-19
 - **Fixed Vehicle Year Input in Add/Edit Vehicle Dialog**: Replaced the `Year` `NumberBox` with a 4-digit numeric `TextBox` so the model year can always be typed, edited, and cleared cleanly without WinUI `NumberBox` focus or `NaN` issues.
