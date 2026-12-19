@@ -59,9 +59,10 @@ if (-not $iscc) {
 }
 
 Write-Host "Compiling Windows installer with Inno Setup..." -ForegroundColor Cyan
+$archLabel = $Platform.ToLowerInvariant()
 & $iscc `
     "/DAppVersion=$Version" `
-    "/DPlatformArch=$Platform" `
+    "/DPlatformArch=$archLabel" `
     "/DPublishDir=$publishDir" `
     $issPath
 

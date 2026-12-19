@@ -13,6 +13,14 @@
   #define PlatformArch "x64"
 #endif
 
+#if PlatformArch == "arm64"
+  #define ArchSetting "arm64"
+#elif PlatformArch == "x86"
+  #define ArchSetting "x86compatible"
+#else
+  #define ArchSetting "x64compatible"
+#endif
+
 #define AppName "Vehicle History Tracker"
 #define AppPublisher "Brian Frost"
 #define AppURL "https://github.com/frostygresh/track_vehicle_history"
@@ -40,8 +48,10 @@ SolidCompression=yes
 WizardStyle=modern
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
-ArchitecturesAllowed=x64compatible
-ArchitecturesInstallIn64BitMode=x64compatible
+ArchitecturesAllowed={#ArchSetting}
+#if PlatformArch != "x86"
+ArchitecturesInstallIn64BitMode={#ArchSetting}
+#endif
 MinVersion=10.0.17763
 
 [Languages]
