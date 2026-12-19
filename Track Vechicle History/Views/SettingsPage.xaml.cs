@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml.Navigation;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using Track_Vechicle_History.Controls;
 using Track_Vechicle_History.Models;
 using Track_Vechicle_History.Services;
 using Track_Vechicle_History.State;
@@ -112,8 +113,20 @@ namespace Track_Vechicle_History.Views
             {
                 Theme = Store.Settings.Theme,
                 DistanceUnit = Store.Settings.DistanceUnit,
-                OpenPdfAfterExport = Store.Settings.OpenPdfAfterExport
+                OpenPdfAfterExport = Store.Settings.OpenPdfAfterExport,
+                HasAcceptedLicense = Store.Settings.HasAcceptedLicense,
+                AcceptedLicenseAt = Store.Settings.AcceptedLicenseAt
             };
+        }
+
+        /// <summary>Displays the full GNU GPL v3.0 license notice in read-only mode.</summary>
+        private async void ViewLicense_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new LicenseAgreementDialog(requireAcceptance: false)
+            {
+                XamlRoot = XamlRoot
+            };
+            await dialog.ShowAsync();
         }
 
         /// <summary>Opens the application's local data directory (housing history JSON, settings, reports, and attachments).</summary>

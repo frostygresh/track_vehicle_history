@@ -1,3 +1,5 @@
+using System;
+
 namespace Track_Vechicle_History.Models
 {
     /// <summary>
@@ -37,6 +39,12 @@ namespace Track_Vechicle_History.Models
 
         /// <summary>Gets or sets whether newly generated PDF reports open automatically in the default viewer.</summary>
         public bool OpenPdfAfterExport { get; set; } = true;
+
+        /// <summary>Gets or sets whether the user has accepted the GNU GPL v3.0 license notice.</summary>
+        public bool HasAcceptedLicense { get; set; }
+
+        /// <summary>Gets or sets the timestamp when the user accepted the GNU GPL v3.0 license.</summary>
+        public DateTimeOffset? AcceptedLicenseAt { get; set; }
 
         /// <summary>Gets the short unit abbreviation (<c>"mi"</c> or <c>"km"</c>).</summary>
         public string DistanceUnitShort => DistanceUnit == DistanceUnit.Miles ? "mi" : "km";

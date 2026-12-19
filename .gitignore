@@ -25,6 +25,7 @@ bld/
 # MSIX / WinUI packaging & certificates
 AppPackages/
 BundleArtifacts/
+Installer/Output/
 Package.StoreAssociation.xml
 *_TemporaryKey.pfx
 *.appx

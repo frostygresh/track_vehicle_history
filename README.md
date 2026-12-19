@@ -79,6 +79,17 @@ dotnet build "Track Vechicle History\Track Vechicle History.csproj" -c Debug -p:
 dotnet build "Track Vechicle History\Track Vechicle History.csproj" -c Release -p:Platform=x64
 ```
 
+### Build Windows Setup Installer (with GPL v3.0 Acceptance)
+
+Because Windows MSIX App Installer does not provide a license acceptance step natively, this repository includes both:
+
+1. **Inno Setup Windows Installer** (`Installer/VehicleHistoryTracker.iss`) — presents the full GNU GPL v3.0 license and requires selecting **"I accept the agreement"** before installation proceeds:
+   ```powershell
+   # Requires Inno Setup 6 (winget install JRSoftware.InnoSetup)
+   .\Installer\build-installer.ps1 -Platform x64 -Version 1.0.0
+   ```
+2. **In-App First-Run License Gate** — when installed via MSIX or launched unpackaged without the Setup installer, the app prompts the user to read and accept the GNU GPL v3.0 notice before continuing (also viewable anytime under **Settings → View GNU GPL v3.0 License**).
+
 ---
 
 ## Project Structure

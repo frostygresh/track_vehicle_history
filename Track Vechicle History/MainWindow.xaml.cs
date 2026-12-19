@@ -7,7 +7,9 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Track_Vechicle_History.Controls;
 using Track_Vechicle_History.Models;
+using Track_Vechicle_History.Services;
 using Track_Vechicle_History.State;
 using Track_Vechicle_History.Views;
 using Windows.Graphics;
@@ -72,7 +74,7 @@ namespace Track_Vechicle_History
 
         /// <summary>
         /// Loads persisted settings and vehicle history, applies the saved theme, updates the reminder badge,
-        /// and navigates to the initial Dashboard view.
+        /// navigates to the initial Dashboard view, and ensures the GPL v3.0 license has been accepted.
         /// </summary>
         private async Task InitializeAppAsync()
         {
@@ -80,6 +82,57 @@ namespace Track_Vechicle_History
             ApplyTheme(App.Garage.Settings.Theme);
             UpdateReminderBadge();
             NavigateToSection("dashboard");
+
+            await EnsureLicenseAcceptedAsync();
+        }
+
+        /// <summary>
+        /// Ensures the user has accepted the GNU GPL v3.0 license before using the app.
+        /// Waits until <c>RootGrid.XamlRoot</c> is ready, presents <see cref="LicenseAgreementDialog"/>
+        /// on first run if not already accepted during installation, and exits cleanly if declined.
+        /// </summary>
+        private async Task EnsureLicenseAcceptedAsync()
+        {
+            if (LicenseService.IsLicenseAccepted(App.Garage.Settings))
+            {
+                return;
+            }
+
+            // Wait for the visual tree to attach so XamlRoot is available for showing ContentDialog.
+            if (RootGrid.XamlRoot is null)
+            {
+                var loadedTcs = new TaskCompletionSource();
+                void OnLoaded(object sender, RoutedEventArgs args)
+                {
+                    RootGrid.Loaded -= OnLoaded;
+                    loadedTcs.TrySetResult();
+                }
+
+                RootGrid.Loaded += OnLoaded;
+                await loadedTcs.Task;
+            }
+
+            var licenseDialog = new LicenseAgreementDialog(requireAcceptance: true)
+            {
+                XamlRoot = RootGrid.XamlRoot
+            };
+
+            ContentDialogResult result = await licenseDialog.ShowAsync();
+            if (result != ContentDialogResult.Primary)
+            {
+                Application.Current.Exit();
+                return;
+            }
+
+            AppSettings updated = new()
+            {
+                Theme = App.Garage.Settings.Theme,
+                DistanceUnit = App.Garage.Settings.DistanceUnit,
+                OpenPdfAfterExport = App.Garage.Settings.OpenPdfAfterExport,
+                HasAcceptedLicense = true,
+                AcceptedLicenseAt = DateTimeOffset.Now
+            };
+            await App.Garage.SaveSettingsAsync(updated);
         }
 
         /// <summary>
