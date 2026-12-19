@@ -22,10 +22,10 @@ param(
 $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$projectPath = Join-Path $repoRoot "Track Vechicle History\Track Vechicle History.csproj"
+$projectPath = Join-Path $repoRoot "Track Vehicle History\Track Vehicle History.csproj"
 $issPath = Join-Path $PSScriptRoot "VehicleHistoryTracker.iss"
 $rid = "win-" + $Platform.ToLowerInvariant()
-$publishDir = Join-Path $repoRoot "Track Vechicle History\bin\$Platform\Release\net8.0-windows10.0.19041.0\$rid\publish"
+$publishDir = Join-Path $repoRoot "Track Vehicle History\bin\$Platform\Release\net8.0-windows10.0.19041.0\$rid\publish"
 
 Write-Host "Publishing self-contained unpackaged Release build ($Platform / $rid)..." -ForegroundColor Cyan
 dotnet publish $projectPath `

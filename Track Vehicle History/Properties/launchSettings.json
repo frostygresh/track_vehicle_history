@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Track Vehicle History (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Track Vehicle History (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

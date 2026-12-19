@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Track%20Vechicle%20History/Assets/AppIcon.png" alt="Vehicle History Tracker Icon" width="96" />
+  <img src="Track%20Vehicle%20History/Assets/AppIcon.png" alt="Vehicle History Tracker Icon" width="96" />
 </p>
 
 # Vehicle History Tracker
@@ -75,21 +75,21 @@ All release notes and previous versions are available on the [GitHub Releases pa
 
 ### Build & Run from Visual Studio
 
-1. Open `Track Vechicle History.slnx`.
+1. Open `Track Vehicle History.slnx`.
 2. Select a target platform (`x64`, `x86`, or `ARM64`).
 3. Choose either launch profile:
-   - **Track Vechicle History (Package)** — runs as a packaged MSIX app.
-   - **Track Vechicle History (Unpackaged)** — runs directly as an unpackaged desktop executable.
+   - **Track Vehicle History (Package)** — runs as a packaged MSIX app.
+   - **Track Vehicle History (Unpackaged)** — runs directly as an unpackaged desktop executable.
 4. Press **F5** to build and launch.
 
 ### Build from Command Line
 
 ```powershell
 # Debug build (x64)
-dotnet build "Track Vechicle History\Track Vechicle History.csproj" -c Debug -p:Platform=x64
+dotnet build "Track Vehicle History\Track Vehicle History.csproj" -c Debug -p:Platform=x64
 
 # Release build with ReadyToRun and IL trimming (x64)
-dotnet build "Track Vechicle History\Track Vechicle History.csproj" -c Release -p:Platform=x64
+dotnet build "Track Vehicle History\Track Vehicle History.csproj" -c Release -p:Platform=x64
 ```
 
 ### Build Windows Setup Installer (with GPL v3.0 Acceptance)
@@ -108,8 +108,8 @@ Because Windows MSIX App Installer does not provide a license acceptance step na
 ## Project Structure
 
 ```text
-Track Vechicle History.slnx
-└── Track Vechicle History/
+Track Vehicle History.slnx
+└── Track Vehicle History/
     ├── App.xaml / App.xaml.cs                  # Application entry point, shared styles & GarageStore singleton
     ├── MainWindow.xaml / MainWindow.xaml.cs    # Mica title bar, NavigationView shell, theme & toast InfoBar
     ├── Assets/                                 # Custom vehicle app icon (.ico, 512px PNG & MSIX tile assets)

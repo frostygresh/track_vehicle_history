@@ -6,7 +6,7 @@
 #endif
 
 #ifndef PublishDir
-  #define PublishDir "..\Track Vechicle History\bin\x64\Release\net8.0-windows10.0.19041.0\win-x64\publish"
+  #define PublishDir "..\Track Vehicle History\bin\x64\Release\net8.0-windows10.0.19041.0\win-x64\publish"
 #endif
 
 #ifndef PlatformArch
@@ -24,7 +24,7 @@
 #define AppName "Vehicle History Tracker"
 #define AppPublisher "Brian Frost"
 #define AppURL "https://github.com/frostygresh/track_vehicle_history"
-#define AppExeName "Track Vechicle History.exe"
+#define AppExeName "Track Vehicle History.exe"
 
 [Setup]
 AppId={{AD7CA629-4328-43C9-825C-724800A8BFD0}
@@ -41,7 +41,7 @@ AllowNoIcons=yes
 LicenseFile=..\LICENSE
 OutputDir=Output
 OutputBaseFilename=VehicleHistoryTracker-Setup-{#AppVersion}-{#PlatformArch}
-SetupIconFile=..\Track Vechicle History\Assets\AppIcon.ico
+SetupIconFile=..\Track Vehicle History\Assets\AppIcon.ico
 UninstallDisplayIcon={app}\{#AppExeName}
 Compression=lzma2/ultra64
 SolidCompression=yes
@@ -72,6 +72,10 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: deskto
 
 [Run]
 Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
+
+[InstallDelete]
+; Clean up legacy misspelled binaries if upgrading over v1.0.0 / v1.0.1
+Type: files; Name: "{app}\Track Vechicle History.*"
 
 [UninstallDelete]
 Type: files; Name: "{app}\license-accepted.txt"

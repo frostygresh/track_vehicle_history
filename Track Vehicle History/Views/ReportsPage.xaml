@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Track_Vehicle_History.Views.ReportsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:Track_Vehicle_History.Models">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28,20,28,28">
+        <StackPanel Spacing="22" MaxWidth="1040">
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="Reports &amp; Data Management" Style="{ThemeResource TitleTextBlockStyle}" />
+                <TextBlock
+                    Text="Generate polished PDF maintenance dossiers, export CSV spreadsheets, or back up and restore your entire garage."
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+
+            <!-- PDF Report Studio Card -->
+            <Border Style="{StaticResource SectionCardStyle}">
+                <StackPanel Spacing="16">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <FontIcon Glyph="&#xE8A5;" FontSize="20" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                        <StackPanel>
+                            <TextBlock Text="PDF Report Studio" FontSize="17" FontWeight="SemiBold" />
+                            <TextBlock Text="Create clean, printable service history reports for resale, insurance, or personal records." FontSize="12.5" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Grid ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <ComboBox
+                            x:Name="ReportScopeCombo"
+                            Header="Report Type"
+                            HorizontalAlignment="Stretch"
+                            SelectionChanged="ReportScopeCombo_SelectionChanged" />
+
+                        <ComboBox
+                            x:Name="ReportVehicleCombo"
+                            Grid.Column="1"
+                            Header="Vehicle"
+                            HorizontalAlignment="Stretch"
+                            PlaceholderText="Select a vehicle...">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="models:Vehicle">
+                                    <TextBlock Text="{x:Bind DisplayName}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </Grid>
+
+                    <!-- Date Range Filter -->
+                    <Grid ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <CalendarDatePicker
+                            x:Name="StartDatePicker"
+                            Header="From Date (Optional)"
+                            PlaceholderText="All history"
+                            HorizontalAlignment="Stretch" />
+
+                        <CalendarDatePicker
+                            x:Name="EndDatePicker"
+                            Grid.Column="1"
+                            Header="To Date (Optional)"
+                            PlaceholderText="Today"
+                            HorizontalAlignment="Stretch" />
+
+                        <Button
+                            Grid.Column="2"
+                            Content="Clear Dates"
+                            VerticalAlignment="Bottom"
+                            Click="ClearDatesButton_Click" />
+                    </Grid>
+
+                    <!-- Section Toggles -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Report Sections" FontWeight="SemiBold" FontSize="13" />
+                        <Grid ColumnSpacing="16" RowSpacing="4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <CheckBox x:Name="IncludeSpecsCheck" Content="Vehicle specifications &amp; profile card" IsChecked="True" />
+                            <CheckBox x:Name="IncludeKpisCheck" Grid.Column="1" Content="KPI &amp; cost summary strip" IsChecked="True" />
+                            <CheckBox x:Name="IncludeBreakdownCheck" Grid.Row="1" Content="Spend breakdown by category" IsChecked="True" />
+                            <CheckBox x:Name="IncludeNotesCheck" Grid.Row="1" Grid.Column="1" Content="Parts used &amp; detailed notes" IsChecked="True" />
+                            <CheckBox x:Name="IncludeRemindersCheck" Grid.Row="2" Content="Upcoming &amp; overdue service reminders" IsChecked="True" />
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,4,0,0">
+                        <Button
+                            x:Name="SavePdfAsButton"
+                            Style="{ThemeResource AccentButtonStyle}"
+                            Click="SavePdfAsButton_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE74E;" FontSize="14" />
+                                <TextBlock Text="Save PDF As..." />
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="QuickSavePdfButton" Click="QuickSavePdfButton_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8A5;" FontSize="14" />
+                                <TextBlock Text="Quick Save to Reports Folder" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button Click="OpenReportsFolderButton_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8B7;" FontSize="14" />
+                                <TextBlock Text="Open Reports Folder" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Spreadsheet & JSON Backup Cards -->
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- CSV Export Card -->
+                <Border Style="{StaticResource SectionCardStyle}">
+                    <StackPanel Spacing="12">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <FontIcon Glyph="&#xE9F9;" FontSize="18" Foreground="#059669" />
+                            <TextBlock Text="Spreadsheet Export (CSV)" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock
+                            Text="Export maintenance history to a UTF-8 CSV file compatible with Microsoft Excel, Google Sheets, and accounting tools."
+                            TextWrapping="Wrap"
+                            FontSize="12.5"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                            <Button x:Name="ExportSelectedCsvBtn" Content="Export Selected Vehicle" Click="ExportSelectedCsv_Click" />
+                            <Button x:Name="ExportAllCsvBtn" Content="Export Entire Garage" Click="ExportAllCsv_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- JSON Backup & Restore Card -->
+                <Border Grid.Column="1" Style="{StaticResource SectionCardStyle}">
+                    <StackPanel Spacing="12">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <FontIcon Glyph="&#xE898;" FontSize="18" Foreground="#7C3AED" />
+                            <TextBlock Text="Backup &amp; Restore (JSON)" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock
+                            Text="Create a complete backup of all vehicles and service records, or restore/merge data from a previous backup."
+                            TextWrapping="Wrap"
+                            FontSize="12.5"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                            <Button x:Name="BackupJsonBtn" Content="Save JSON Backup..." Click="BackupJson_Click" />
+                            <Button Content="Import / Restore JSON..." Click="ImportJson_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>
+

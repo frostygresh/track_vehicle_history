@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="Track_Vehicle_History.Controls.VehicleDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    DefaultButton="Primary"
+    PrimaryButtonText="Save Vehicle"
+    CloseButtonText="Cancel"
+    PrimaryButtonClick="ContentDialog_PrimaryButtonClick">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="560" Padding="0,0,12,0">
+        <StackPanel Spacing="14" MinWidth="460">
+            <InfoBar
+                x:Name="ValidationInfoBar"
+                IsOpen="False"
+                IsClosable="False"
+                Severity="Error" />
+
+            <TextBox
+                x:Name="NameBox"
+                Header="Vehicle Name *"
+                PlaceholderText="e.g., Daily Truck, Family SUV" />
+
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <NumberBox
+                    x:Name="YearBox"
+                    Header="Year"
+                    PlaceholderText="2024"
+                    SpinButtonPlacementMode="Compact"
+                    Minimum="1900"
+                    Maximum="2100" />
+
+                <TextBox
+                    x:Name="MakeBox"
+                    Grid.Column="1"
+                    Header="Make"
+                    PlaceholderText="Ford, Toyota..." />
+
+                <TextBox
+                    x:Name="ModelBox"
+                    Grid.Column="2"
+                    Header="Model / Trim"
+                    PlaceholderText="F-150 Lariat" />
+            </Grid>
+
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox
+                    x:Name="VinBox"
+                    Header="VIN"
+                    PlaceholderText="17-character VIN"
+                    CharacterCasing="Upper"
+                    MaxLength="17" />
+
+                <TextBox
+                    x:Name="LicensePlateBox"
+                    Grid.Column="1"
+                    Header="License Plate"
+                    PlaceholderText="ABC-1234"
+                    CharacterCasing="Upper" />
+            </Grid>
+
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox
+                    x:Name="EngineBox"
+                    Header="Engine / Drivetrain"
+                    PlaceholderText="e.g., 3.5L V6 EcoBoost" />
+
+                <ComboBox
+                    x:Name="FuelTypeCombo"
+                    Grid.Column="1"
+                    Header="Fuel Type"
+                    HorizontalAlignment="Stretch" />
+            </Grid>
+
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox
+                    x:Name="ColorBox"
+                    Header="Exterior Color"
+                    PlaceholderText="e.g., Silver Metallic" />
+
+                <ComboBox
+                    x:Name="AccentColorCombo"
+                    Grid.Column="1"
+                    Header="Tag Color"
+                    HorizontalAlignment="Stretch" />
+            </Grid>
+
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <NumberBox
+                    x:Name="MileageBox"
+                    Header="Current Odometer"
+                    PlaceholderText="Optional"
+                    SpinButtonPlacementMode="Compact"
+                    SmallChange="100"
+                    Minimum="0" />
+
+                <CalendarDatePicker
+                    x:Name="PurchaseDatePicker"
+                    Grid.Column="1"
+                    Header="Purchase Date"
+                    HorizontalAlignment="Stretch"
+                    PlaceholderText="Optional" />
+            </Grid>
+
+            <NumberBox
+                x:Name="PurchasePriceBox"
+                Header="Purchase Price (Optional)"
+                PlaceholderText="0.00"
+                Minimum="0" />
+
+            <TextBox
+                x:Name="NotesBox"
+                Header="Vehicle Notes"
+                PlaceholderText="Oil spec, tire size, warranty info, key codes..."
+                TextWrapping="Wrap"
+                AcceptsReturn="True"
+                MinHeight="72" />
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>
+

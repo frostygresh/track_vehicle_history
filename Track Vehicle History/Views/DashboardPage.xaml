@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Track_Vehicle_History.Views.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:views="using:Track_Vehicle_History.Views">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28,20,28,28">
+        <StackPanel Spacing="22" MaxWidth="1280">
+
+            <!-- Page Header -->
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Garage Overview" Style="{ThemeResource TitleTextBlockStyle}" />
+                    <TextBlock
+                        x:Name="HeaderSubtitleText"
+                        Text="Manage your vehicles, track maintenance costs, and stay ahead of service intervals."
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <Button
+                        x:Name="QuickLogButton"
+                        Click="QuickLogButton_Click"
+                        Style="{ThemeResource DefaultButtonStyle}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE90F;" FontSize="14" />
+                            <TextBlock Text="Log Service" />
+                        </StackPanel>
+                    </Button>
+                    <Button
+                        Click="AddVehicleButton_Click"
+                        Style="{ThemeResource AccentButtonStyle}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE710;" FontSize="14" />
+                            <TextBlock Text="Add Vehicle" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- Empty Onboarding State -->
+            <Border
+                x:Name="EmptyStateCard"
+                Visibility="Collapsed"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="40,48">
+                <StackPanel HorizontalAlignment="Center" Spacing="14" MaxWidth="480">
+                    <Image
+                        Source="ms-appx:///Assets/AppIcon.png"
+                        Width="72"
+                        Height="72"
+                        HorizontalAlignment="Center" />
+                    <TextBlock
+                        Text="Your garage is empty"
+                        Style="{ThemeResource SubtitleTextBlockStyle}"
+                        HorizontalAlignment="Center" />
+                    <TextBlock
+                        Text="Add your first vehicle to begin logging maintenance records, tracking costs, setting service reminders, and generating professional PDF reports."
+                        TextWrapping="Wrap"
+                        TextAlignment="Center"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" Margin="0,8,0,0">
+                        <Button Style="{ThemeResource AccentButtonStyle}" Click="AddVehicleButton_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE710;" FontSize="14" />
+                                <TextBlock Text="Add Your First Vehicle" />
+                            </StackPanel>
+                        </Button>
+                        <Button Click="LoadSampleDataButton_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8F1;" FontSize="14" />
+                                <TextBlock Text="Load Sample Garage" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Main Populated Content -->
+            <StackPanel x:Name="DashboardContentPanel" Spacing="22">
+
+                <!-- KPI Cards Strip -->
+                <Grid ColumnSpacing="14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Vehicles KPI -->
+                    <Border Style="{StaticResource KpiCardStyle}">
+                        <StackPanel Spacing="6">
+                            <Grid>
+                                <TextBlock Text="Vehicles" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12.5" />
+                                <FontIcon Glyph="&#xE804;" FontSize="15" HorizontalAlignment="Right" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            </Grid>
+                            <TextBlock x:Name="KpiVehiclesValue" Text="0" FontSize="26" FontWeight="SemiBold" />
+                            <TextBlock x:Name="KpiVehiclesSub" Text="0 service records logged" FontSize="12" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Total Spend KPI -->
+                    <Border Grid.Column="1" Style="{StaticResource KpiCardStyle}">
+                        <StackPanel Spacing="6">
+                            <Grid>
+                                <TextBlock Text="Total Spend" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12.5" />
+                                <FontIcon Glyph="&#xE8C7;" FontSize="15" HorizontalAlignment="Right" Foreground="#059669" />
+                            </Grid>
+                            <TextBlock x:Name="KpiSpendValue" Text="$0.00" FontSize="26" FontWeight="SemiBold" />
+                            <TextBlock x:Name="KpiSpendSub" Text="$0.00 this year" FontSize="12" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Alerts KPI -->
+                    <Border Grid.Column="2" Style="{StaticResource KpiCardStyle}">
+                        <StackPanel Spacing="6">
+                            <Grid>
+                                <TextBlock Text="Service Alerts" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12.5" />
+                                <FontIcon x:Name="KpiAlertsIcon" Glyph="&#xE7BA;" FontSize="15" HorizontalAlignment="Right" Foreground="#D97706" />
+                            </Grid>
+                            <TextBlock x:Name="KpiAlertsValue" Text="0" FontSize="26" FontWeight="SemiBold" />
+                            <TextBlock x:Name="KpiAlertsSub" Text="All vehicles up to date" FontSize="12" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Last Service KPI -->
+                    <Border Grid.Column="3" Style="{StaticResource KpiCardStyle}">
+                        <StackPanel Spacing="6">
+                            <Grid>
+                                <TextBlock Text="Last Service" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12.5" />
+                                <FontIcon Glyph="&#xE787;" FontSize="15" HorizontalAlignment="Right" Foreground="#7C3AED" />
+                            </Grid>
+                            <TextBlock x:Name="KpiLastServiceValue" Text="—" FontSize="22" FontWeight="SemiBold" Margin="0,3,0,1" />
+                            <TextBlock x:Name="KpiLastServiceSub" Text="No services logged yet" FontSize="12" Foreground="{ThemeResource TextFillColorTertiaryBrush}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Garage Vehicle Cards -->
+                <StackPanel Spacing="12">
+                    <TextBlock Text="My Vehicles" Style="{ThemeResource SubtitleTextBlockStyle}" />
+
+                    <ItemsRepeater x:Name="VehicleCardsRepeater">
+                        <ItemsRepeater.Layout>
+                            <UniformGridLayout
+                                MinItemWidth="320"
+                                MinColumnSpacing="14"
+                                MinRowSpacing="14"
+                                ItemsStretch="Fill" />
+                        </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="views:VehicleCardViewModel">
+                                <Border
+                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="10">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="4" />
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>
+
+                                        <Border Background="{x:Bind AccentBrush}" CornerRadius="10,10,0,0" />
+
+                                        <StackPanel Grid.Row="1" Padding="16" Spacing="12">
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <StackPanel Spacing="2">
+                                                    <TextBlock Text="{x:Bind Name}" FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{x:Bind Subtitle}" FontSize="13" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+
+                                                <Border
+                                                    Grid.Column="1"
+                                                    Visibility="{x:Bind PlateVisibility}"
+                                                    VerticalAlignment="Top"
+                                                    Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                                    CornerRadius="4"
+                                                    Padding="8,3">
+                                                    <TextBlock Text="{x:Bind LicensePlate}" FontSize="11.5" FontWeight="SemiBold" />
+                                                </Border>
+                                            </Grid>
+
+                                            <!-- Vehicle Metrics -->
+                                            <Grid ColumnSpacing="10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <StackPanel Spacing="2">
+                                                    <TextBlock Text="Odometer" FontSize="11" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                                    <TextBlock Text="{x:Bind OdometerText}" FontSize="13.5" FontWeight="SemiBold" />
+                                                </StackPanel>
+
+                                                <StackPanel Grid.Column="1" Spacing="2">
+                                                    <TextBlock Text="Total Spend" FontSize="11" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                                    <TextBlock Text="{x:Bind TotalSpendText}" FontSize="13.5" FontWeight="SemiBold" />
+                                                </StackPanel>
+
+                                                <StackPanel Grid.Column="2" Spacing="2">
+                                                    <TextBlock Text="Records" FontSize="11" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                                    <TextBlock Text="{x:Bind RecordCountText}" FontSize="13.5" FontWeight="SemiBold" />
+                                                </StackPanel>
+                                            </Grid>
+
+                                            <!-- Alert / Last Service Strip -->
+                                            <Border
+                                                Background="{x:Bind AlertBackgroundBrush}"
+                                                CornerRadius="6"
+                                                Padding="10,6"
+                                                Visibility="{x:Bind AlertVisibility}">
+                                                <TextBlock
+                                                    Text="{x:Bind AlertText}"
+                                                    FontSize="12"
+                                                    FontWeight="SemiBold"
+                                                    Foreground="{x:Bind AlertForegroundBrush}"
+                                                    TextTrimming="CharacterEllipsis" />
+                                            </Border>
+
+                                            <TextBlock
+                                                Text="{x:Bind LastServiceCaption}"
+                                                FontSize="12"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                TextTrimming="CharacterEllipsis" />
+
+                                            <!-- Card Action Buttons -->
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <Button
+                                                    Content="Open History"
+                                                    HorizontalAlignment="Stretch"
+                                                    Tag="{x:Bind Vehicle}"
+                                                    Click="OpenVehicleHistory_Click" />
+
+                                                <Button
+                                                    Grid.Column="1"
+                                                    ToolTipService.ToolTip="Log Maintenance"
+                                                    Tag="{x:Bind Vehicle}"
+                                                    Click="LogForVehicle_Click">
+                                                    <FontIcon Glyph="&#xE710;" FontSize="13" />
+                                                </Button>
+
+                                                <Button
+                                                    Grid.Column="2"
+                                                    ToolTipService.ToolTip="Edit Vehicle"
+                                                    Tag="{x:Bind Vehicle}"
+                                                    Click="EditVehicle_Click">
+                                                    <FontIcon Glyph="&#xE70F;" FontSize="13" />
+                                                </Button>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                </StackPanel>
+
+                <!-- Bottom 2-Column Activity & Reminders -->
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Upcoming Reminders Panel -->
+                    <Border Style="{StaticResource SectionCardStyle}">
+                        <StackPanel Spacing="12">
+                            <Grid>
+                                <TextBlock Text="Upcoming &amp; Overdue Maintenance" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <HyperlinkButton Content="View all" HorizontalAlignment="Right" Click="ViewAllReminders_Click" />
+                            </Grid>
+
+                            <TextBlock
+                                x:Name="NoRemindersText"
+                                Text="No upcoming service reminders scheduled."
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Visibility="Collapsed" />
+
+                            <ItemsRepeater x:Name="UpcomingRemindersRepeater">
+                                <ItemsRepeater.Layout>
+                                    <StackLayout Spacing="8" />
+                                </ItemsRepeater.Layout>
+                                <ItemsRepeater.ItemTemplate>
+                                    <DataTemplate x:DataType="views:DashboardReminderViewModel">
+                                        <Border
+                                            Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                                            CornerRadius="8"
+                                            Padding="12,10">
+                                            <Grid ColumnSpacing="10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <StackPanel Spacing="2">
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <Border Background="{x:Bind BadgeBackground}" CornerRadius="4" Padding="6,2">
+                                                            <TextBlock Text="{x:Bind BadgeText}" FontSize="11" FontWeight="SemiBold" Foreground="{x:Bind BadgeForeground}" />
+                                                        </Border>
+                                                        <TextBlock Text="{x:Bind VehicleName}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
+                                                    </StackPanel>
+                                                    <TextBlock Text="{x:Bind Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                                                    <TextBlock Text="{x:Bind DueSummary}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+
+                                                <Button
+                                                    Grid.Column="1"
+                                                    Content="Log"
+                                                    VerticalAlignment="Center"
+                                                    Tag="{x:Bind Reminder}"
+                                                    Click="CompleteReminder_Click" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsRepeater.ItemTemplate>
+                            </ItemsRepeater>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Recent Activity Panel -->
+                    <Border Grid.Column="1" Style="{StaticResource SectionCardStyle}">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Recent Service Activity" FontSize="16" FontWeight="SemiBold" />
+
+                            <TextBlock
+                                x:Name="NoActivityText"
+                                Text="No maintenance records logged yet."
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Visibility="Collapsed" />
+
+                            <ItemsRepeater x:Name="RecentActivityRepeater">
+                                <ItemsRepeater.Layout>
+                                    <StackLayout Spacing="8" />
+                                </ItemsRepeater.Layout>
+                                <ItemsRepeater.ItemTemplate>
+                                    <DataTemplate x:DataType="views:RecentActivityViewModel">
+                                        <Border
+                                            Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                                            CornerRadius="8"
+                                            Padding="12,10">
+                                            <Grid ColumnSpacing="10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="4" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <Border Background="{x:Bind CategoryBrush}" CornerRadius="2" />
+
+                                                <StackPanel Grid.Column="1" Spacing="2">
+                                                    <TextBlock Text="{x:Bind Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{x:Bind Subtitle}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+
+                                                <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="2">
+                                                    <TextBlock Text="{x:Bind CostText}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                                    <TextBlock Text="{x:Bind DateText}" FontSize="11.5" Foreground="{ThemeResource TextFillColorTertiaryBrush}" HorizontalAlignment="Right" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsRepeater.ItemTemplate>
+                            </ItemsRepeater>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
+
