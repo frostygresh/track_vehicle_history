@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:models="using:Track_Vechicle_History.Models"
+    xmlns:controls="using:Track_Vechicle_History.Controls"
     xmlns:views="using:Track_Vechicle_History.Views">
 
     <Grid Padding="28,20,28,20" RowSpacing="16">
@@ -308,7 +309,7 @@
 
                                             <!-- Notes -->
                                             <TextBlock
-                                                Text="{x:Bind NotesText}"
+                                                controls:LinkifiedText.Text="{x:Bind NotesText}"
                                                 Visibility="{x:Bind NotesVisibility}"
                                                 FontSize="12.5"
                                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"

@@ -215,7 +215,7 @@ namespace Track_Vechicle_History.Views
             if (vehicle.PurchaseDate.HasValue) specParts.Add($"Purchased {vehicle.PurchaseDate.Value:MMM yyyy}");
             VehicleSpecsLine.Text = specParts.Count > 0 ? string.Join("  •  ", specParts) : "Click edit to add VIN, engine, plate, and vehicle details.";
 
-            VehicleNotesText.Text = vehicle.Notes;
+            LinkifiedText.SetText(VehicleNotesText, vehicle.Notes);
             VehicleNotesText.Visibility = string.IsNullOrWhiteSpace(vehicle.Notes) ? Visibility.Collapsed : Visibility.Visible;
 
             // Populate banner quick KPI metrics.

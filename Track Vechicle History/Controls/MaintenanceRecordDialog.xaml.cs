@@ -16,6 +16,19 @@ using WinRT.Interop;
 namespace Track_Vechicle_History.Controls
 {
     /// <summary>
+    /// Presentation model for a clickable URL chip detected inside the dialog's Notes &amp; Observations field.
+    /// </summary>
+    public sealed class DialogNoteLinkItem
+    {
+        /// <summary>Gets the validated HTTP/HTTPS target URI.</summary>
+        public required Uri Uri { get; init; }
+        /// <summary>Gets the display URL label shown on the chip.</summary>
+        public required string DisplayText { get; init; }
+        /// <summary>Gets the hover tooltip showing the full destination URL.</summary>
+        public required string TooltipText { get; init; }
+    }
+
+    /// <summary>
     /// Presentation row model for an attached document inside <see cref="MaintenanceRecordDialog"/>.
     /// </summary>
     public sealed class DialogAttachmentItem
@@ -152,6 +165,35 @@ namespace Track_Vechicle_History.Controls
             }
 
             RefreshAttachmentsList();
+            RefreshDetectedNoteLinks();
+        }
+
+        /// <summary>Updates the clickable link chips whenever the user types or pastes URLs into Notes &amp; Observations.</summary>
+        private void NotesBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            RefreshDetectedNoteLinks();
+        }
+
+        /// <summary>Extracts validated web URLs from <c>NotesBox</c> and displays them as clickable launch chips.</summary>
+        private void RefreshDetectedNoteLinks()
+        {
+            List<TextSegment> links = UrlLinkParser.ExtractLinks(NotesBox.Text);
+            NotesLinksContainer.Visibility = links.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            NotesLinksRepeater.ItemsSource = links.Select(l => new DialogNoteLinkItem
+            {
+                Uri = l.Uri!,
+                DisplayText = l.Text,
+                TooltipText = $"Open {l.Uri!.AbsoluteUri}"
+            }).ToList();
+        }
+
+        /// <summary>Launches the clicked URL from the detected note-link chips in the user's default web browser.</summary>
+        private async void NoteLinkChip_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button { Tag: Uri uri })
+            {
+                await LinkifiedText.OpenWebUriAsync(uri);
+            }
         }
 
         /// <summary>Rebinds the dialog's attachment repeater and updates the section count header and empty caption.</summary>

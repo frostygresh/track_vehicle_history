@@ -381,8 +381,9 @@ namespace Track_Vechicle_History.Services
                 {
                     card.Item().BorderTop(1).BorderColor(BorderLight).PaddingTop(6).Text(t =>
                     {
-                        t.Span("Notes: ").SemiBold().FontSize(8.5f).FontColor(SlateMedium);
-                        t.Span(vehicle.Notes).FontSize(8.5f).FontColor(SlateMedium);
+                        t.DefaultTextStyle(x => x.FontSize(8.5f).FontColor(SlateMedium));
+                        t.Span("Notes: ").SemiBold();
+                        AppendLinkifiedText(t, vehicle.Notes);
                     });
                 }
             });
@@ -574,7 +575,11 @@ namespace Track_Vechicle_History.Services
 
                         if (options.IncludeNotesAndParts && !string.IsNullOrWhiteSpace(record.Notes))
                         {
-                            detail.Item().Text(record.Notes).FontSize(8).FontColor(SlateMuted);
+                            detail.Item().Text(t =>
+                            {
+                                t.DefaultTextStyle(x => x.FontSize(8).FontColor(SlateMuted));
+                                AppendLinkifiedText(t, record.Notes);
+                            });
                         }
 
                         if (options.IncludeNotesAndParts && record.HasAttachments)
@@ -601,6 +606,25 @@ namespace Track_Vechicle_History.Services
                 table.Cell().BorderTop(1.5f).BorderColor(SlateDark).Background(SurfaceLight).Padding(7)
                     .AlignRight().Text(sum.ToString("C2")).Bold().FontSize(9.5f);
             });
+        }
+
+        /// <summary>
+        /// Renders freeform text inside a QuestPDF <see cref="TextDescriptor"/>, turning any embedded HTTP/HTTPS
+        /// URLs into clickable blue underlined PDF hyperlinks.
+        /// </summary>
+        private static void AppendLinkifiedText(TextDescriptor text, string input)
+        {
+            foreach (TextSegment segment in UrlLinkParser.Tokenize(input))
+            {
+                if (segment.Uri is not null)
+                {
+                    text.Hyperlink(segment.Text, segment.Uri.AbsoluteUri).FontColor("#2563EB").Underline();
+                }
+                else
+                {
+                    text.Span(segment.Text);
+                }
+            }
         }
 
         /// <summary>Styles a dark table header cell with optional right alignment.</summary>
