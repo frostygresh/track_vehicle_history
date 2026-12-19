@@ -12,12 +12,12 @@ A native Windows 11 **WinUI 3** desktop application for managing a multi-vehicle
 
 Self-contained Windows installers (no separate .NET or Windows App SDK runtime required, includes the GNU GPL v3.0 license agreement during setup):
 
-| Architecture | Installer (v1.0.0) | Size | SHA-256 |
+| Architecture | Installer (v1.0.1) | Size | SHA-256 |
 | --- | --- | --- | --- |
-| **Windows x64 (`x86_64`)** — Intel / AMD 64-bit | [Download VehicleHistoryTracker-Setup-1.0.0-x64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.0/VehicleHistoryTracker-Setup-1.0.0-x64.exe) | 71.0 MB | `0F4F552429E37B08F1157204A140AAED94CE7433ACD47F22C83E4AE416FB5053` |
-| **Windows ARM64** — Snapdragon / ARM64 PCs | [Download VehicleHistoryTracker-Setup-1.0.0-arm64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.0/VehicleHistoryTracker-Setup-1.0.0-arm64.exe) | 65.4 MB | `EF69C77B955FA38EC9E60420B14D74B3D0E12E7C7D9C93837F026089CFB02B05` |
+| **Windows x64 (`x86_64`)** — Intel / AMD 64-bit | [Download VehicleHistoryTracker-Setup-1.0.1-x64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.1/VehicleHistoryTracker-Setup-1.0.1-x64.exe) | 71.0 MB | `F0E9E59540A00B45D5746E4884A495A4DA1200F609C7AACF95C86DA509D08268` |
+| **Windows ARM64** — Snapdragon / ARM64 PCs | [Download VehicleHistoryTracker-Setup-1.0.1-arm64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.1/VehicleHistoryTracker-Setup-1.0.1-arm64.exe) | 65.4 MB | `17880AC8AF4E5546BBFB87961750D7009BF22B1934FD72DD42AFE5C08CC6EF19` |
 
-All release notes and assets are also available on the [GitHub Releases page](https://github.com/frostygresh/track_vehicle_history/releases/tag/v1.0.0).
+All release notes and previous versions are available on the [GitHub Releases page](https://github.com/frostygresh/track_vehicle_history/releases).
 
 ---
 
@@ -162,6 +162,20 @@ Inside the data folder:
 | `app-settings.json` | User theme, distance unit, and PDF auto-open preferences |
 | `Attachments/` | Managed copies of documents and photos attached to maintenance records |
 | `Reports/` | Default output directory for quick-saved PDF maintenance reports |
+
+---
+
+## Changelog
+
+### [v1.0.1](https://github.com/frostygresh/track_vehicle_history/releases/tag/v1.0.1) — 2026-12-19
+- **Clickable URLs in Notes & Observations**: Embedded `https://`, `http://`, and `www.` links inside maintenance notes and vehicle notes now render as clickable inline hyperlinks that launch your default browser.
+- **Edit Dialog Link Chips**: Detected URLs in **Notes & Observations** appear as clickable launch chips directly below the notes editor.
+- **Clickable PDF Report Hyperlinks**: Embedded note URLs now export as clickable blue underlined hyperlinks inside generated QuestPDF reports.
+
+### [v1.0.0](https://github.com/frostygresh/track_vehicle_history/releases/tag/v1.0.0) — 2026-12-19
+- **Initial Release**: Complete WinUI 3 Fluent Design rewrite with Mica title bar, Garage Dashboard, Maintenance Log (search, filter, sort, 12 quick presets), Upcoming & Overdue Service Reminders, PDF Report Studio (Single-Vehicle & Full-Fleet QuestPDF reports), UTF-8 CSV export, and JSON backup/restore.
+- **Document & Receipt Attachments**: Multi-file picker and drag-and-drop document attachment support with managed local storage, click-to-open, save-copy-as, reveal in File Explorer, and automatic cleanup.
+- **Custom Icon & Installers**: Custom Windows 11 Fluent vehicle app icon, self-contained `x64` and `ARM64` Inno Setup Windows installers with mandatory GNU GPL v3.0 license acceptance, and in-app first-run GPL v3.0 license dialog for MSIX/unpackaged launches.
 
 ---
 
