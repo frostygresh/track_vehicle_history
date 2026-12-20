@@ -57,7 +57,7 @@ All release notes and previous versions are available on the [GitHub Releases pa
 
 | Component | Technology |
 | --- | --- |
-| Framework | .NET 8 (`net8.0-windows10.0.19041.0`) |
+| Framework | .NET 10 (`net10.0-windows10.0.19041.0`) |
 | UI Framework | WinUI 3 / Microsoft Windows App SDK `2.4.0` |
 | PDF Generation | QuestPDF `2024.7.1` (Community License) |
 | Persistence | `System.Text.Json` with compile-time source generation (`AppJsonContext`) & atomic writes |
@@ -70,7 +70,7 @@ All release notes and previous versions are available on the [GitHub Releases pa
 ### Prerequisites
 
 - **Windows 10** (version 1809 / build `17763` or later) or **Windows 11**
-- **.NET 8 SDK** (or newer .NET SDK with .NET 8 targeting pack)
+- **.NET 10 SDK** (or newer .NET SDK with .NET 10 targeting pack)
 - **Visual Studio 2022 / 2026** with the **.NET desktop development** and **Windows application development** workloads (recommended for debugging MSIX packages)
 
 ### Build & Run from Visual Studio
