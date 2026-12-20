@@ -6,10 +6,11 @@
     DefaultButton="Primary"
     PrimaryButtonText="Save Vehicle"
     CloseButtonText="Cancel"
-    PrimaryButtonClick="ContentDialog_PrimaryButtonClick">
+    PrimaryButtonClick="ContentDialog_PrimaryButtonClick"
+    Closed="ContentDialog_Closed">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="560" Padding="0,0,12,0">
-        <StackPanel Spacing="14" MinWidth="460">
+        <StackPanel Spacing="14" MinWidth="480">
             <InfoBar
                 x:Name="ValidationInfoBar"
                 IsOpen="False"
@@ -49,10 +50,11 @@
                     PlaceholderText="F-150 Lariat" />
             </Grid>
 
-            <Grid ColumnSpacing="12">
+            <Grid ColumnSpacing="10">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="150" />
                 </Grid.ColumnDefinitions>
 
                 <TextBox
@@ -62,9 +64,30 @@
                     CharacterCasing="Upper"
                     MaxLength="17" />
 
+                <Button
+                    x:Name="DecodeVinButton"
+                    Grid.Column="1"
+                    VerticalAlignment="Bottom"
+                    Click="DecodeVinButton_Click"
+                    ToolTipService.ToolTip="Look up Year, Make, Model, Engine, and Fuel Type online via NHTSA">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <ProgressRing
+                            x:Name="DecodeVinSpinner"
+                            Width="14"
+                            Height="14"
+                            IsActive="False"
+                            Visibility="Collapsed" />
+                        <FontIcon
+                            x:Name="DecodeVinIcon"
+                            Glyph="&#xE721;"
+                            FontSize="12.5" />
+                        <TextBlock x:Name="DecodeVinLabel" Text="Decode" />
+                    </StackPanel>
+                </Button>
+
                 <TextBox
                     x:Name="LicensePlateBox"
-                    Grid.Column="1"
+                    Grid.Column="2"
                     Header="License Plate"
                     PlaceholderText="ABC-1234"
                     CharacterCasing="Upper" />

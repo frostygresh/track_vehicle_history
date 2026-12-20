@@ -1,8 +1,13 @@
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Globalization;
 using System.Linq;
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
 using Track_Vehicle_History.Models;
+using Track_Vehicle_History.Services;
 
 namespace Track_Vehicle_History.Controls
 {
@@ -12,6 +17,8 @@ namespace Track_Vehicle_History.Controls
     /// </summary>
     public sealed partial class VehicleDialog : ContentDialog
     {
+        private CancellationTokenSource? _decodeCts;
+
         /// <summary>
         /// Gets the validated vehicle profile populated when the user confirms the dialog.
         /// </summary>
@@ -81,6 +88,122 @@ namespace Track_Vehicle_History.Controls
             {
                 args.Cancel = true;
             }
+        }
+
+        /// <summary>
+        /// Decodes the entered 17-character VIN online via the NHTSA vPIC API and populates
+        /// Year, Make, Model, Engine/Drivetrain, Fuel Type, and (if blank) Vehicle Name.
+        /// </summary>
+        private async void DecodeVinButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (!VinDecoderService.TryValidateVin(VinBox.Text, out string normalizedVin, out string validationError))
+            {
+                ShowBanner("Invalid VIN", validationError, InfoBarSeverity.Warning);
+                VinBox.Focus(FocusState.Programmatic);
+                return;
+            }
+
+            VinBox.Text = normalizedVin;
+            _decodeCts?.Cancel();
+            _decodeCts?.Dispose();
+            _decodeCts = new CancellationTokenSource();
+            CancellationToken token = _decodeCts.Token;
+
+            SetDecodeLoadingState(true);
+            ValidationInfoBar.IsOpen = false;
+
+            try
+            {
+                VinDecodeResult decoded = await VinDecoderService.DecodeAsync(normalizedVin, token);
+
+                if (decoded.Year.HasValue)
+                {
+                    YearBox.Text = decoded.Year.Value.ToString(CultureInfo.InvariantCulture);
+                }
+
+                if (!string.IsNullOrWhiteSpace(decoded.Make))
+                {
+                    MakeBox.Text = decoded.Make;
+                }
+
+                if (!string.IsNullOrWhiteSpace(decoded.Model))
+                {
+                    ModelBox.Text = decoded.Model;
+                }
+
+                if (!string.IsNullOrWhiteSpace(decoded.Engine))
+                {
+                    EngineBox.Text = decoded.Engine;
+                }
+
+                if (!string.IsNullOrWhiteSpace(decoded.FuelType) && MaintenanceCategories.FuelTypes.Contains(decoded.FuelType))
+                {
+                    FuelTypeCombo.SelectedItem = decoded.FuelType;
+                }
+
+                if (string.IsNullOrWhiteSpace(NameBox.Text) && !string.IsNullOrWhiteSpace(decoded.SuggestedName))
+                {
+                    NameBox.Text = decoded.SuggestedName;
+                }
+
+                string summary = !string.IsNullOrWhiteSpace(decoded.SuggestedName)
+                    ? decoded.SuggestedName
+                    : "vehicle";
+
+                if (decoded.HasCheckDigitWarning)
+                {
+                    ShowBanner(
+                        "VIN Decoded (Verify Check Digit)",
+                        $"Populated {summary} details from NHTSA, though the VIN check digit did not match. Please double-check the VIN and fields.",
+                        InfoBarSeverity.Warning);
+                }
+                else
+                {
+                    ShowBanner(
+                        "VIN Decoded",
+                        $"Populated {summary} details from NHTSA. Review and adjust any fields as needed.",
+                        InfoBarSeverity.Success);
+                }
+            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested)
+            {
+                // Dialog was closed or superseded by a newer lookup.
+            }
+            catch (TaskCanceledException)
+            {
+                ShowBanner("VIN Lookup Timed Out", "The NHTSA VIN service did not respond in time. Please check your internet connection and try again.", InfoBarSeverity.Error);
+            }
+            catch (HttpRequestException)
+            {
+                ShowBanner("VIN Lookup Unavailable", "Could not reach the NHTSA VIN service. Please check your internet connection and try again.", InfoBarSeverity.Error);
+            }
+            catch (Exception ex)
+            {
+                ShowBanner("VIN Lookup Failed", ex.Message, InfoBarSeverity.Error);
+            }
+            finally
+            {
+                SetDecodeLoadingState(false);
+            }
+        }
+
+        /// <summary>Toggles the Decode VIN button's busy indicator and interactive state.</summary>
+        private void SetDecodeLoadingState(bool isLoading)
+        {
+            DecodeVinButton.IsEnabled = !isLoading;
+            VinBox.IsEnabled = !isLoading;
+            DecodeVinSpinner.IsActive = isLoading;
+            DecodeVinSpinner.Visibility = isLoading ? Visibility.Visible : Visibility.Collapsed;
+            DecodeVinIcon.Visibility = isLoading ? Visibility.Collapsed : Visibility.Visible;
+            DecodeVinLabel.Text = isLoading ? "Decoding..." : "Decode";
+        }
+
+        /// <summary>Cancels any in-flight VIN lookup when the dialog closes.</summary>
+        private void ContentDialog_Closed(ContentDialog sender, ContentDialogClosedEventArgs args)
+        {
+            _decodeCts?.Cancel();
+            _decodeCts?.Dispose();
+            _decodeCts = null;
         }
 
         /// <summary>
@@ -176,8 +299,15 @@ namespace Track_Vehicle_History.Controls
         /// <param name="message">Explanation of the invalid or missing field.</param>
         private void ShowValidationError(string message)
         {
-            ValidationInfoBar.Title = "Missing or Invalid Field";
+            ShowBanner("Missing or Invalid Field", message, InfoBarSeverity.Error);
+        }
+
+        /// <summary>Displays an inline feedback banner at the top of the dialog with the requested severity.</summary>
+        private void ShowBanner(string title, string message, InfoBarSeverity severity)
+        {
+            ValidationInfoBar.Title = title;
             ValidationInfoBar.Message = message;
+            ValidationInfoBar.Severity = severity;
             ValidationInfoBar.IsOpen = true;
         }
     }

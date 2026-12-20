@@ -16,6 +16,7 @@ namespace Track_Vehicle_History.Services
     [JsonSerializable(typeof(List<VehicleMaintenanceRecord>))]
     [JsonSerializable(typeof(MaintenanceAttachment))]
     [JsonSerializable(typeof(AppSettings))]
+    [JsonSerializable(typeof(NhtsaVinDecodeResponse))]
     internal partial class AppJsonContext : JsonSerializerContext
     {
     }
