@@ -12,10 +12,10 @@ A native Windows 11 **WinUI 3** desktop application for managing a multi-vehicle
 
 Self-contained Windows installers (no separate .NET or Windows App SDK runtime required, includes the GNU GPL v3.0 license agreement during setup):
 
-| Architecture | Installer (v1.0.6) | Size | SHA-256 |
+| Architecture | Installer (v1.0.7) | Size | SHA-256 |
 | --- | --- | --- | --- |
-| **Windows x64 (`x86_64`)** — Intel / AMD 64-bit | [Download VehicleHistoryTracker-Setup-1.0.6-x64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.6/VehicleHistoryTracker-Setup-1.0.6-x64.exe) | 71.0 MB | `C16708BE8A8B5CB1DFE0EB1C76931AF28FBA40CCC755A29F34A3CD81CC966752` |
-| **Windows ARM64** — Snapdragon / ARM64 PCs | [Download VehicleHistoryTracker-Setup-1.0.6-arm64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.6/VehicleHistoryTracker-Setup-1.0.6-arm64.exe) | 65.4 MB | `155DB426F476E9CC38FF66111A21FBAA05B311562E18C4AA9C41ED1CA418D8C3` |
+| **Windows x64 (`x86_64`)** — Intel / AMD 64-bit | [Download VehicleHistoryTracker-Setup-1.0.7-x64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.7/VehicleHistoryTracker-Setup-1.0.7-x64.exe) | 72.5 MB | `8474A755CD7FAA447D3D6A00DD072828C4817D19B25C9F9F4FACF1F231233B88` |
+| **Windows ARM64** — Snapdragon / ARM64 PCs | [Download VehicleHistoryTracker-Setup-1.0.7-arm64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.7/VehicleHistoryTracker-Setup-1.0.7-arm64.exe) | 66.4 MB | `9A5477267E28780E7486E888A45A4E4CBD6E9BC28AA9FF154C4EE7DDD36F5BDA` |
 
 All release notes and previous versions are available on the [GitHub Releases page](https://github.com/frostygresh/track_vehicle_history/releases).
 
@@ -163,6 +163,9 @@ Inside the data folder:
 ---
 
 ## Changelog
+
+### [v1.0.7](https://github.com/frostygresh/track_vehicle_history/releases/tag/v1.0.7) — 2026-12-19
+- **Upgraded to .NET 10 (LTS)**: Migrated from `net8.0-windows10.0.19041.0` to `net10.0-windows10.0.19041.0` and updated the self-contained Windows installer pipeline to bundle the .NET 10 runtime.
 
 ### [v1.0.6](https://github.com/frostygresh/track_vehicle_history/releases/tag/v1.0.6) — 2026-12-19
 - **Online VIN Decoder (NHTSA vPIC)**: Added a **Decode** button next to the **VIN** field in the Add / Edit Vehicle dialog to automatically populate Year, Make, Model / Trim, Engine / Drivetrain, Fuel Type, and (when blank) Vehicle Name.
