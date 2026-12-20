@@ -12,10 +12,10 @@ A native Windows 11 **WinUI 3** desktop application for managing a multi-vehicle
 
 Self-contained Windows installers (no separate .NET or Windows App SDK runtime required, includes the GNU GPL v3.0 license agreement during setup):
 
-| Architecture | Installer (v1.0.5) | Size | SHA-256 |
+| Architecture | Installer (v1.0.6) | Size | SHA-256 |
 | --- | --- | --- | --- |
-| **Windows x64 (`x86_64`)** — Intel / AMD 64-bit | [Download VehicleHistoryTracker-Setup-1.0.5-x64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.5/VehicleHistoryTracker-Setup-1.0.5-x64.exe) | 71.0 MB | `C69349852C6219010B8AD934C6F60A416F705A16EF1B1643CB8A42B0A2D3B16E` |
-| **Windows ARM64** — Snapdragon / ARM64 PCs | [Download VehicleHistoryTracker-Setup-1.0.5-arm64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.5/VehicleHistoryTracker-Setup-1.0.5-arm64.exe) | 65.4 MB | `E603C135AE540F79062971663E7CA419AB1D73C979581BA4DA34B7721DE7D609` |
+| **Windows x64 (`x86_64`)** — Intel / AMD 64-bit | [Download VehicleHistoryTracker-Setup-1.0.6-x64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.6/VehicleHistoryTracker-Setup-1.0.6-x64.exe) | 71.0 MB | `C16708BE8A8B5CB1DFE0EB1C76931AF28FBA40CCC755A29F34A3CD81CC966752` |
+| **Windows ARM64** — Snapdragon / ARM64 PCs | [Download VehicleHistoryTracker-Setup-1.0.6-arm64.exe](https://github.com/frostygresh/track_vehicle_history/releases/download/v1.0.6/VehicleHistoryTracker-Setup-1.0.6-arm64.exe) | 65.4 MB | `155DB426F476E9CC38FF66111A21FBAA05B311562E18C4AA9C41ED1CA418D8C3` |
 
 All release notes and previous versions are available on the [GitHub Releases page](https://github.com/frostygresh/track_vehicle_history/releases).
 
@@ -163,6 +163,10 @@ Inside the data folder:
 ---
 
 ## Changelog
+
+### [v1.0.6](https://github.com/frostygresh/track_vehicle_history/releases/tag/v1.0.6) — 2026-12-19
+- **Online VIN Decoder (NHTSA vPIC)**: Added a **Decode** button next to the **VIN** field in the Add / Edit Vehicle dialog to automatically populate Year, Make, Model / Trim, Engine / Drivetrain, Fuel Type, and (when blank) Vehicle Name.
+- **VIN Validation & Inline Feedback**: Validates 17-character VINs, shows an inline loading spinner and status/check-digit alerts, and cancels in-flight lookups cleanly if the dialog closes.
 
 ### [v1.0.5](https://github.com/frostygresh/track_vehicle_history/releases/tag/v1.0.5) — 2026-12-19
 - **Unified Local Data Storage**: Both **Packaged (MSIX)** and **Unpackaged (Inno Setup)** launches now share `%LocalAppData%\TrackVehicleHistory\` directly so vehicle history, settings, and attachments are always preserved across upgrades, reinstalls, and Visual Studio runs.
