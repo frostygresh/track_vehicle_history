@@ -149,10 +149,7 @@ Track Vehicle History.slnx
 
 ## Local Data Storage
 
-All data stays strictly local on your machine. The storage directory is chosen automatically based on launch mode (accessible directly from **Settings → Open Data Folder**):
-
-- **Packaged (MSIX)**: `%LocalAppData%\Packages\<PackageFamilyName>\LocalState\`
-- **Unpackaged**: `%LocalAppData%\TrackVehicleHistory\`
+All data stays strictly local on your machine in `%LocalAppData%\TrackVehicleHistory\` (accessible directly from **Settings → Open Data Folder**) and is shared across both **Packaged (MSIX)** and **Unpackaged** launches so upgrades and reinstalls always preserve your garage.
 
 Inside the data folder:
 
